@@ -1,0 +1,36 @@
+{
+  "siteTitle": "Amin G. Alhashim, PhD · Personal Website",
+  "cardWidth": 245,
+  "skyMood": "auto",
+  "showVoices": true,
+  "voicesSectionId": "courses",
+  "enabledCuts": [
+    "story-matched",
+    "origami-cascade",
+    "ribbon-swell",
+    "torn-atelier",
+    "cathedral-scoop",
+    "alpine-canyon",
+    "stepped-gallery",
+    "crescent-eclipse",
+    "tidal-crest",
+    "crystalline-shard",
+    "curtain-drape",
+    "terrace-horizon"
+  ],
+  "searchSuggestions": [
+    "EEG",
+    "Data Science",
+    "Macalester",
+    "Creativity",
+    "Java",
+    "Eye-Tracking",
+    "Private",
+    "Office Hours"
+  ],
+  "github": {
+    "owner": "hash-wa",
+    "repo": "personal-website",
+    "branch": "main"
+  }
+}

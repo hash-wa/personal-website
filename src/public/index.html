@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amin G. Alhashim, PhD · Personal Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdf9f6;
+      --glow-1: rgba(252, 224, 213, 0.52);
+      --glow-2: rgba(220, 232, 245, 0.52);
+      --glow-3: rgba(235, 226, 248, 0.28);
+      --card-bg: #ffffff;
+      --ink: #25202d;
+      --ink-muted: #5f586b;
+      --ink-faint: #958da3;
+      --border: rgba(37, 32, 45, 0.08);
+      --border-strong: rgba(37, 32, 45, 0.14);
+      --rose: #d17c74;
+      --rose-soft: #fdf0ee;
+      --slate: #567091;
+      --slate-soft: #edf3f9;
+      --lavender: #766699;
+      --lavender-soft: #f2eef9;
+      --sage: #4f7d6c;
+      --sage-soft: #eaf5f0;
+      --card-w: 245px;
+      --art-h: 174px;
+      --cut-h: 42px;
+      --shadow: 0 10px 28px rgba(64, 48, 72, 0.06), 0 2px 5px rgba(64, 48, 72, 0.03);
+      --shadow-hover: 0 20px 44px rgba(64, 48, 72, 0.13);
+      --font-serif: "Fraunces", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body[data-sky="morning"] {
+      --bg: #fffaf5;
+      --glow-1: rgba(254, 223, 198, 0.56);
+      --glow-2: rgba(213, 236, 248, 0.55);
+      --glow-3: rgba(252, 236, 206, 0.32);
+    }
+    body[data-sky="twilight"] {
+      --bg: #f8f6fb;
+      --glow-1: rgba(212, 203, 238, 0.52);
+      --glow-2: rgba(202, 217, 240, 0.52);
+      --glow-3: rgba(238, 209, 222, 0.34);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(1100px 560px at 10% 0%, var(--glow-1), transparent 65%),
+        radial-gradient(960px 540px at 90% 6%, var(--glow-2), transparent 65%),
+        radial-gradient(800px 520px at 50% 45%, var(--glow-3), transparent 70%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 56px;
+      transition: background 0.5s ease;
+    }
+
+    /* Hero */
+    .hero-wrap { max-width: 1280px; margin: 24px auto 0; padding: 0 28px; }
+    .panorama-hero { position: relative; border-radius: 32px; overflow: hidden; background: #fff; border: 1px solid rgba(255, 255, 255, 0.94); box-shadow: var(--shadow); }
+    .panorama-sky { position: relative; height: 188px; overflow: hidden; }
+    .panorama-sky svg.sky-svg { width: 100%; height: 100%; display: block; }
+    .panorama-sky .card-cut-svg.dramatic { position: absolute; bottom: -1px; left: 0; width: 100%; height: 52px; display: block; }
+
+    /* Sticky Below-Hero Section Index + Inline Morphing Live Search */
+    .index-sentinel { height: 1px; margin-top: 15px; pointer-events: none; }
+    .section-index-wrap {
+      position: sticky;
+      top: 12px;
+      z-index: 160;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+    .section-index {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      box-shadow: 0 6px 20px rgba(64, 48, 72, 0.045), 0 0 0 1px var(--border);
+      border-radius: 999px;
+      padding: 6px 8px 6px 10px;
+      transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .section-index-wrap.is-stuck .section-index {
+      background: rgba(255, 255, 255, 0.93);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 12px 32px rgba(48, 36, 62, 0.12), 0 0 0 1px var(--border);
+    }
+    .idx-progress {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(37, 32, 45, 0.045);
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .section-index-wrap.is-stuck .idx-progress { opacity: 1; }
+    .idx-progress-fill {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--rose) 0%, var(--lavender) 54%, var(--slate) 100%);
+      transition: width 0.12s linear;
+    }
+    .idx-brand-avatar {
+      width: 0;
+      height: 30px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      opacity: 0;
+      margin-right: -6px;
+      pointer-events: none;
+      border: 0 solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 8px rgba(37, 32, 45, 0.14);
+      display: inline-flex;
+      transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, margin-right 0.26s ease, transform 0.18s ease;
+    }
+    .idx-brand-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; display: block; filter: contrast(1.03) sepia(0.08); }
+    .section-index-wrap.is-stuck .idx-brand-avatar {
+      width: 30px;
+      border-width: 1.5px;
+      opacity: 1;
+      margin-right: 2px;
+      pointer-events: auto;
+    }
+    .section-index-wrap.is-stuck .idx-brand-avatar:hover { transform: scale(1.08); }
+    .idx-links {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
+      flex: 1;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .idx-links::-webkit-scrollbar { display: none; }
+    .idx-link {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 7px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+    .idx-link .idx-ico { color: var(--ink-faint); display: inline-flex; transition: color 0.18s ease; }
+    .idx-link:hover, .idx-link.active { background: var(--rose-soft); color: var(--ink); }
+    .idx-link.active { font-weight: 600; }
+    .idx-link:hover .idx-ico, .idx-link.active .idx-ico { color: var(--rose); }
+    .idx-sep { width: 1px; height: 18px; background: var(--border-strong); flex-shrink: 0; }
+    .idx-search-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-muted);
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+    .idx-search-btn:hover { border-color: var(--rose); color: var(--rose); background: #fff; transform: scale(1.05); }
+
+    /* Inline Morphing Search Mode */
+    .section-index.is-searching {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(209, 124, 116, 0.34);
+      box-shadow: 0 12px 32px rgba(48, 36, 62, 0.13), 0 0 0 3px rgba(209, 124, 116, 0.12);
+    }
+    .section-index.is-searching .idx-brand-avatar,
+    .section-index.is-searching .idx-links,
+    .section-index.is-searching .idx-sep,
+    .section-index.is-searching .idx-search-btn { display: none !important; }
+    .idx-search-bar {
+      display: none;
+      align-items: center;
+      gap: 9px;
+      flex: 1;
+      min-width: 0;
+      padding-left: 6px;
+      animation: searchBarFade 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .section-index.is-searching .idx-search-bar { display: flex; }
+    @keyframes searchBarFade {
+      from { opacity: 0; transform: translateX(8px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .idx-search-lead { color: var(--rose); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .idx-search-bar input {
+      flex: 1; min-width: 0; height: 34px; border: 0; outline: none; background: transparent;
+      font-family: inherit; font-size: 14px; font-weight: 500; color: var(--ink);
+    }
+    .idx-search-bar input::placeholder { color: var(--ink-faint); font-weight: 400; }
+    .idx-search-bar input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+    .idx-match-pill {
+      display: none; font-size: 11px; font-weight: 600; color: var(--rose); background: var(--rose-soft);
+      padding: 4px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+    }
+    .idx-match-pill.visible { display: inline-flex; align-items: center; }
+    .idx-match-pill.zero { color: var(--ink-muted); background: var(--bg); }
+    .idx-esc-hint {
+      font-family: inherit; font-size: 10.5px; font-weight: 600; color: var(--ink-faint);
+      background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px; flex-shrink: 0;
+    }
+    .idx-search-close {
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink-muted); width: 34px; height: 34px;
+      border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+    .idx-search-close:hover { background: var(--ink); border-color: var(--ink); color: #fff; transform: scale(1.05); }
+    .idx-share-btn {
+      display: none; border: 1px solid var(--border); background: #fff; color: var(--ink-muted);
+      height: 28px; padding: 0 9px; border-radius: 999px; font-family: inherit; font-size: 11px; font-weight: 600;
+      align-items: center; justify-content: center; gap: 4px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .idx-share-btn.visible { display: inline-flex; }
+    .idx-share-btn:hover { border-color: var(--rose); color: var(--rose); background: var(--rose-soft); }
+    .idx-share-btn.copied { border-color: rgba(79, 125, 108, 0.35); background: var(--sage-soft); color: var(--sage); }
+
+    .idx-suggestions {
+      position: absolute; left: 28px; right: 28px; top: calc(100% + 8px);
+      display: flex; justify-content: center; pointer-events: none; opacity: 0; transform: translateY(-6px);
+      transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1); z-index: 155;
+    }
+    .idx-suggestions.visible { opacity: 1; transform: translateY(0); }
+    .idx-suggestions-pill {
+      pointer-events: none; display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 100%;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.96); box-shadow: 0 14px 36px rgba(48, 36, 62, 0.12), 0 0 0 1px var(--border);
+      border-radius: 22px; padding: 8px 12px;
+    }
+    .idx-suggestions.visible .idx-suggestions-pill { pointer-events: auto; }
+    .idx-sug-lbl { font-size: 11px; font-weight: 600; color: var(--ink-faint); margin-right: 2px; }
+    .idx-sug-chip {
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink-muted); padding: 4px 11px; border-radius: 999px;
+      font-family: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: all 0.16s ease;
+    }
+    .idx-sug-chip:hover { background: var(--rose-soft); border-color: rgba(209, 124, 116, 0.36); color: var(--ink); transform: translateY(-1px); }
+
+    mark.search-hl {
+      background: linear-gradient(180deg, rgba(252, 224, 213, 0.72) 0%, rgba(246, 204, 194, 0.88) 100%);
+      color: var(--ink); padding: 0 3px; margin: 0 -1px; border-radius: 5px;
+      -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    }
+    .match-src-lbl { font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--slate); margin-right: 4px; }
+    .soft-pill.priv.priv-hl { box-shadow: 0 0 0 2.5px rgba(209, 124, 116, 0.62), 0 4px 12px rgba(37, 32, 45, 0.2); }
+
+    .search-empty-state {
+      margin: 44px auto 20px; max-width: 460px; text-align: center; background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.96); box-shadow: var(--shadow); border-radius: 26px; padding: 36px 26px;
+    }
+    .search-empty-ico {
+      width: 48px; height: 48px; border-radius: 16px; background: var(--rose-soft); color: var(--rose);
+      display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px;
+    }
+    .search-empty-state h3 { font-family: var(--font-serif); font-size: 22px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+    .search-empty-state p { font-size: 13.5px; color: var(--ink-muted); margin-bottom: 18px; }
+    .search-empty-btn {
+      border: 1px solid var(--border); background: var(--ink); color: #fff; padding: 9px 18px; border-radius: 999px;
+      font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .search-empty-btn:hover { background: var(--rose); border-color: var(--rose); transform: translateY(-1px); }
+
+    @media (max-width: 1120px) {
+      .idx-links {
+        justify-content: flex-start;
+        padding-right: 18px;
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 22px), transparent 100%);
+        mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 22px), transparent 100%);
+      }
+    }
+
+    .panorama-body { position: relative; padding: 6px 48px 30px; display: grid; grid-template-columns: minmax(0, 1fr) 226px; gap: 40px; align-items: center; }
+    .hero-main-col { min-width: 0; }
+    .portrait-card0 {
+      position: relative; z-index: 4; background: var(--bg); border-radius: 22px; border: 1px solid rgba(37, 32, 45, 0.08);
+      overflow: hidden; box-shadow: var(--shadow); cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .portrait-card0:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+    .portrait-card0-media { position: relative; height: 214px; overflow: hidden; background: #efeae6; }
+    .portrait-card0-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; display: block; filter: contrast(1.03) sepia(0.08); transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .portrait-card0:hover .portrait-card0-media img { transform: scale(1.055); }
+    .portrait-card0-media .card-cut-svg.dramatic { position: absolute; bottom: -1px; left: 0; width: 100%; height: 44px; display: block; pointer-events: none; }
+    .portrait-card0-cap { padding: 2px 16px 14px; background: var(--bg); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .portrait-card0-cap strong { display: block; font-family: var(--font-serif); font-size: 16px; font-weight: 500; color: var(--ink); line-height: 1.2; }
+    .portrait-card0-cap span { display: block; font-size: 11px; color: var(--ink-faint); }
+    .portrait-card0-cue { color: var(--slate); opacity: 0.75; display: inline-flex; transition: transform 0.22s ease, opacity 0.22s ease; flex-shrink: 0; }
+    .portrait-card0:hover .portrait-card0-cue { transform: translateX(2px); opacity: 1; }
+
+    .panorama-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--lavender); background: var(--lavender-soft); padding: 5px 14px; border-radius: 999px; margin-bottom: 13px; }
+    .panorama-body h1 { font-family: var(--font-serif); font-size: clamp(29px, 3.6vw, 46px); font-weight: 400; line-height: 1.09; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .panorama-body h1 span { color: var(--rose); font-style: italic; }
+    .panorama-intro { font-size: 15.2px; line-height: 1.74; color: var(--ink-muted); max-width: 66ch; margin-bottom: 20px; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .p-link { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; font-size: 12.5px; font-weight: 600; color: var(--ink); background: var(--bg); border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; transition: all 0.2s ease; }
+    .p-link:hover { background: var(--rose-soft); border-color: rgba(209, 124, 116, 0.35); transform: translateY(-1px); }
+
+    .hero-creds { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); background: linear-gradient(180deg, rgba(253, 249, 246, 0.45) 0%, rgba(253, 249, 246, 0.85) 100%); }
+    .cred-item { padding: 18px 32px; position: relative; }
+    .cred-item + .cred-item::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 1px; background: var(--border); }
+    .cred-item strong { display: block; font-family: var(--font-serif); font-size: 20px; font-weight: 500; color: var(--ink); line-height: 1.2; margin-bottom: 2px; }
+    .cred-item span { display: block; font-size: 12px; color: var(--ink-muted); line-height: 1.45; }
+
+    /* Sections */
+    .sections-wrap { max-width: 1280px; margin: 10px auto 0; padding: 0 28px; }
+    .pano-section { --sec-accent: var(--rose); --sec-soft: var(--rose-soft); padding: 38px 0 18px; scroll-margin-top: 74px; }
+    .pano-section:nth-of-type(even) { --sec-accent: var(--slate); --sec-soft: var(--slate-soft); }
+    .pano-section:nth-of-type(3n) { --sec-accent: var(--lavender); --sec-soft: var(--lavender-soft); }
+    .pano-section:nth-of-type(5n) { --sec-accent: var(--sage); --sec-soft: var(--sage-soft); }
+
+    .sec-header { margin-bottom: 18px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .sec-title-block { min-width: 0; }
+    .sec-h2 { font-family: var(--font-serif); font-size: 31px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; display: inline-flex; align-items: baseline; gap: 10px; }
+    .ico-inline-chip { width: 30px; height: 30px; border-radius: 10px; background: var(--sec-soft); color: var(--sec-accent); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; align-self: center; }
+    .sec-count { font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; line-height: 1; color: var(--ink-faint); background: rgba(255, 255, 255, 0.92); border: 1px solid var(--border); padding: 4px 9px; border-radius: 999px; position: relative; top: -4px; }
+    .sec-sub { font-size: 14px; color: var(--ink-muted); margin-top: 5px; line-height: 1.5; }
+
+    /* Clean Dropdown Filter */
+    .filter-dd-wrap { position: relative; display: inline-flex; align-items: center; gap: 6px; }
+    .fdd-trigger { border: 1px solid var(--border); background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(10px); color: var(--ink-muted); font-family: inherit; font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: all 0.18s ease; }
+    .fdd-trigger:hover { border-color: var(--sec-accent); color: var(--ink); background: #fff; }
+    .fdd-trigger.is-filtered { background: var(--sec-soft); border-color: rgba(37, 32, 45, 0.06); color: var(--ink); }
+    .fdd-clear { border: 0; background: transparent; color: var(--ink-faint); font-size: 11.5px; font-weight: 600; font-family: inherit; cursor: pointer; padding: 4px 6px; }
+    .fdd-clear:hover { color: var(--rose); }
+    .fdd-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 214px; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(18px); border: 1px solid var(--border); border-radius: 18px; padding: 6px; box-shadow: 0 18px 42px rgba(37, 32, 45, 0.14); z-index: 60; display: none; flex-direction: column; gap: 2px; }
+    .fdd-menu.open { display: flex; }
+    .fdd-opt { border: 0; background: transparent; color: var(--ink-muted); font-family: inherit; font-size: 12.5px; font-weight: 500; padding: 8px 11px; border-radius: 11px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; }
+    .fdd-opt:hover { background: var(--bg); color: var(--ink); }
+    .fdd-opt.active { background: var(--sec-soft); color: var(--ink); font-weight: 600; }
+    .fdd-opt-left { display: inline-flex; align-items: center; gap: 8px; }
+    .fdd-opt-cnt { font-size: 11px; color: var(--ink-faint); }
+    .sdot { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-faint); flex-shrink: 0; }
+    .sdot[data-tone="complete"] { background: var(--sage); }
+    .sdot[data-tone="working"] { background: var(--slate); }
+    .sdot[data-tone="poc"] { background: var(--rose); }
+    .sdot[data-tone="draft"] { background: #c59843; }
+    .sdot[data-tone="idea"] { background: var(--lavender); }
+
+    /* Card-Centered Edge Arrows */
+    .carousel-shell { position: relative; }
+    .edge-arrow { position: absolute; top: calc(50% - 6px); transform: translateY(-50%); z-index: 15; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.94); background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px); color: var(--ink); box-shadow: 0 8px 24px rgba(37, 32, 45, 0.14); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease, color 0.2s ease; }
+    .edge-arrow:hover:not(:disabled) { background: var(--ink); color: #fff; transform: translateY(-50%) scale(1.06); }
+    .edge-arrow:disabled { opacity: 0; pointer-events: none; visibility: hidden; }
+    .edge-arrow.prev { left: -20px; }
+    .edge-arrow.next { right: -20px; }
+    .edge-arrow.compact { top: calc(50% - 4px); width: 36px; height: 36px; }
+    .edge-arrow.compact.prev { left: -18px; }
+    .edge-arrow.compact.next { right: -18px; }
+
+    .carousel-track { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x proximity; padding: 8px 6px 20px 4px; margin: 0 -4px; scrollbar-width: thin; scrollbar-color: rgba(118, 102, 153, 0.2) transparent; cursor: grab; }
+    .carousel-track.is-dragging { cursor: grabbing; user-select: none; }
+
+    .p-card { flex: 0 0 var(--card-w); width: var(--card-w); background: var(--card-bg); border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.94); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; scroll-snap-align: start; cursor: pointer; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease; }
+    .p-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+    .p-media { position: relative; height: var(--art-h); overflow: hidden; background: #f2ece9; }
+    .card-art-svg, .card-cover-img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .p-card:hover .card-art-svg, .p-card:hover .card-cover-img { transform: scale(1.055); }
+    .card-cut-svg.dramatic { position: absolute; bottom: -1px; left: 0; width: 100%; height: var(--cut-h); display: block; pointer-events: none; }
+    .p-pills { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; gap: 5px; }
+    .soft-pill { font-size: 10px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); color: var(--ink); display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 2px 6px rgba(37, 32, 45, 0.08); }
+    .soft-pill .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--slate); }
+    .soft-pill[data-tone="complete"] .dot { background: var(--sage); }
+    .soft-pill[data-tone="working"] .dot { background: var(--slate); }
+    .soft-pill[data-tone="poc"] .dot { background: var(--rose); }
+    .soft-pill[data-tone="draft"] .dot { background: #c59843; }
+    .soft-pill[data-tone="idea"] .dot { background: var(--lavender); }
+    .soft-pill.priv { background: rgba(37, 32, 45, 0.85); color: #fde8df; }
+
+    .p-body { padding: 2px 16px 15px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
+    .p-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 10.5px; font-weight: 600; color: var(--rose); }
+    .p-meta span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .p-meta .yr { color: var(--ink-faint); font-weight: 500; white-space: nowrap; flex-shrink: 0; }
+    .p-title { font-family: var(--font-serif); font-size: 17.5px; font-weight: 500; line-height: 1.24; color: var(--ink); }
+    .p-summary { font-size: 12.4px; color: var(--ink-muted); line-height: 1.54; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .p-foot { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .p-icons { display: flex; gap: 5px; }
+    .p-ico { width: 28px; height: 28px; border-radius: 50%; background: var(--bg); color: var(--ink-muted); display: inline-flex; align-items: center; justify-content: center; text-decoration: none; transition: all 0.18s ease; }
+    .p-ico:hover { background: var(--rose); color: #fff; transform: translateY(-1px); }
+    .p-cue { font-size: 11.5px; font-weight: 600; color: var(--slate); display: inline-flex; align-items: center; gap: 3px; }
+
+    /* Quote Cards inside Courses Taught */
+    .teaching-subdeck { margin-top: 14px; padding-top: 18px; border-top: 1px dashed var(--border-strong); }
+    .subdeck-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .subdeck-label { font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); display: inline-flex; align-items: center; gap: 7px; }
+    .quote-row-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; padding: 6px 6px 14px 4px; margin: 0 -4px; scrollbar-width: thin; scrollbar-color: rgba(86, 112, 145, 0.2) transparent; cursor: grab; }
+    .quote-row-track.is-dragging { cursor: grabbing; user-select: none; }
+    .quote-mini-card { flex: 0 0 296px; width: 296px; height: 168px; background: var(--card-bg); border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.94); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; scroll-snap-align: start; cursor: pointer; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease; }
+    .quote-mini-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .quote-mini-top { position: relative; height: 24px; background: linear-gradient(90deg, #dce9f7 0%, #fce2d8 55%, #eae1f5 100%); flex-shrink: 0; }
+    .quote-mini-top .card-cut-svg.dramatic { position: absolute; bottom: -1px; left: 0; width: 100%; height: 15px; display: block; pointer-events: none; }
+    .quote-mini-inner { padding: 8px 16px 13px; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 8px; }
+    .quote-mini-text { font-family: var(--font-serif); font-style: italic; font-size: 14.5px; line-height: 1.44; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+    .quote-mini-meta { padding-top: 8px; border-top: 1px solid var(--border); font-size: 11px; color: var(--ink-faint); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .quote-mini-meta strong { color: var(--slate); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .quote-read-cue { color: var(--rose); font-weight: 600; display: inline-flex; align-items: center; gap: 3px; flex-shrink: 0; }
+
+    /* Footer */
+    .site-footer { max-width: 1280px; margin: 46px auto 0; padding: 22px 28px 0; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--ink-faint); }
+    .footer-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .footer-chip { border: 1px solid var(--border); background: rgba(255, 255, 255, 0.78); color: var(--ink-muted); padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 500; font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.18s ease; }
+    .footer-chip:hover { border-color: var(--rose); color: var(--ink); background: #fff; }
+
+    /* Locked Option A Pinned-X Floating Glass Modal */
+    .backdrop { position: fixed; inset: 0; background: rgba(37, 32, 45, 0.4); backdrop-filter: blur(10px); z-index: 460; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+    .modal {
+      position: relative; width: min(600px, 100%); max-height: 86vh; background: #fff; border-radius: 28px;
+      box-shadow: 0 30px 70px rgba(37, 32, 45, 0.26); overflow: hidden; display: flex; flex-direction: column;
+      transform: translateY(16px) scale(0.97); transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .backdrop.open .modal { transform: translateY(0) scale(1); }
+    .modal-scroll { overflow-y: auto; overscroll-behavior: contain; flex: 1; min-height: 0; }
+    .m-close-pinned {
+      position: absolute; top: 14px; right: 14px; z-index: 30; width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid rgba(37, 32, 45, 0.08); background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      color: var(--ink); box-shadow: 0 6px 18px rgba(37, 32, 45, 0.14); cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+    .m-close-pinned:hover { background: var(--ink); color: #fff; transform: scale(1.06); }
+    .m-art { position: relative; height: 225px; overflow: hidden; background: #efeae6; }
+    .m-art .card-cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .m-art.is-portrait { height: 260px; background: linear-gradient(135deg, #f7ece7 0%, #f3f0f8 55%, #eef4fa 100%); display: flex; align-items: flex-start; justify-content: center; padding-top: 18px; }
+    .m-art.is-portrait img { width: 196px; height: 196px; border-radius: 22px; object-fit: cover; object-position: center 16%; box-shadow: 0 14px 32px rgba(64, 48, 72, 0.14), 0 0 0 4px rgba(255, 255, 255, 0.9); display: block; filter: contrast(1.03) sepia(0.08); }
+    .m-art .card-cut-svg.dramatic { height: 50px; }
+    .m-body { padding: 4px 28px 28px; }
+    .m-body h2 { font-family: var(--font-serif); font-size: clamp(23px, 4vw, 29px); font-weight: 500; line-height: 1.15; margin: 6px 0 12px; }
+    .m-quote-full { font-family: var(--font-serif); font-style: italic; font-size: clamp(20px, 3vw, 26px); line-height: 1.42; color: var(--ink); margin: 10px 0 18px; }
+    .m-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .m-tag { font-size: 11.5px; padding: 4px 11px; border-radius: 999px; background: var(--bg); color: var(--ink-muted); }
+    .m-priv { background: var(--rose-soft); border-radius: 14px; padding: 11px 14px; font-size: 13px; margin-bottom: 16px; display: flex; gap: 9px; align-items: center; }
+    .md-para { font-size: 14.5px; color: var(--ink-muted); line-height: 1.72; margin-bottom: 14px; }
+    .md-inline-link { color: var(--rose); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .md-inline-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em; background: var(--bg); padding: 1px 6px; border-radius: 6px; color: var(--ink); }
+    .m-highlights { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .m-highlights li { font-size: 13.6px; color: var(--ink); background: var(--bg); padding: 9px 13px; border-radius: 12px; line-height: 1.55; }
+    .m-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+    .m-btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-size: 12.5px; font-weight: 600; border: 1px solid transparent; cursor: pointer; font-family: inherit; }
+    .m-btn.soft { background: var(--bg); color: var(--ink); border-color: var(--border); }
+    .m-btn.soft:hover { border-color: var(--rose); }
+
+    /* Draft Preview Floating Pill (only visible when ?preview=draft is opened from Admin CMS) */
+    .draft-banner {
+      position: fixed; bottom: 16px; right: 16px; z-index: 350;
+      display: none; align-items: center; gap: 10px;
+      background: rgba(37, 32, 45, 0.92); color: #fdf9f6; backdrop-filter: blur(14px);
+      padding: 8px 12px 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 500;
+      box-shadow: 0 12px 32px rgba(24, 18, 34, 0.28);
+    }
+    .draft-banner.visible { display: inline-flex; }
+    .draft-banner .dot { width: 8px; height: 8px; border-radius: 50%; background: #f2a298; }
+    .draft-banner a { color: #fde0d4; font-weight: 600; text-decoration: none; background: rgba(255,255,255,0.12); padding: 4px 10px; border-radius: 999px; }
+    .draft-banner a:hover { background: rgba(255,255,255,0.22); }
+
+    @media (max-width: 920px) and (min-width: 681px) {
+      .panorama-body { padding: 4px 30px 26px; grid-template-columns: minmax(0, 1fr) 178px; gap: 26px; }
+      .portrait-card0-media { height: 174px; }
+      .portrait-card0-media .card-cut-svg.dramatic { height: 36px; }
+      .portrait-card0-cap { padding: 2px 13px 12px; }
+      .portrait-card0-cap strong { font-size: 14.5px; }
+      .cred-item { padding: 16px 22px; }
+    }
+    @media (max-width: 680px) {
+      .hero-wrap { margin-top: 14px; }
+      .index-sentinel { margin-top: 11px; }
+      .section-index-wrap { top: 8px; padding: 0 14px; }
+      .section-index { padding: 5px 6px 5px 8px; gap: 5px; }
+      .section-index-wrap.is-stuck .idx-brand-avatar { width: 28px; height: 28px; }
+      .idx-link { padding: 6px 9px; font-size: 12px; }
+      .idx-search-btn, .idx-search-close { width: 30px; height: 30px; }
+      .idx-search-bar { gap: 6px; padding-left: 4px; }
+      .idx-search-bar input { height: 30px; font-size: 13.5px; }
+      .idx-share-btn .share-lbl { display: none; }
+      .idx-share-btn { width: 28px; padding: 0; }
+      .idx-suggestions { left: 14px; right: 14px; }
+      .idx-suggestions-pill { padding: 7px 9px; gap: 5px; border-radius: 18px; }
+      .idx-sug-lbl { display: none; }
+      .idx-sug-chip { padding: 4px 9px; font-size: 11px; }
+      .idx-esc-hint { display: none; }
+      .pano-section { scroll-margin-top: 64px; }
+      .panorama-sky { height: 164px; }
+      .panorama-body { grid-template-columns: 1fr; gap: 18px; padding: 0 20px 24px; }
+      .portrait-card0 { order: -1; width: 192px; margin: -74px auto 2px; box-shadow: 0 16px 36px rgba(64, 48, 72, 0.14), 0 0 0 4px rgba(255, 255, 255, 0.85); }
+      .portrait-card0-media { height: 180px; }
+      .portrait-card0-media .card-cut-svg.dramatic { height: 38px; }
+      .hero-main-col { text-align: center; }
+      .panorama-intro { margin-left: auto; margin-right: auto; }
+      .hero-links { justify-content: center; }
+      .hero-creds { grid-template-columns: 1fr; }
+      .cred-item { padding: 14px 20px; text-align: center; }
+      .cred-item + .cred-item::before { left: 20px; right: 20px; top: 0; bottom: auto; width: auto; height: 1px; }
+      .hero-wrap, .sections-wrap, .site-footer { padding-left: 14px; padding-right: 14px; }
+      .edge-arrow.prev, .edge-arrow.compact.prev { left: 2px; }
+      .edge-arrow.next, .edge-arrow.compact.next { right: 2px; }
+      .m-body { padding: 4px 20px 24px; }
+    }
+  </style>
+</head>
+<body data-sky="afternoon">
+  <div class="hero-wrap" id="top">
+    <section class="panorama-hero" id="panoramaHero">
+      <div class="panorama-sky" id="panoramaSky">
+        <svg class="sky-svg" id="skySvg" viewBox="0 0 1200 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      </div>
+
+      <div class="panorama-body">
+        <div class="hero-main-col">
+          <div class="panorama-kicker" id="panoKicker"></div>
+          <h1 id="heroHeadline"></h1>
+          <p class="panorama-intro" id="heroIntro"></p>
+          <div class="hero-links" id="heroLinks"></div>
+        </div>
+
+        <article class="portrait-card0" id="portraitCard0" tabindex="0" role="button" aria-label="About">
+          <div class="portrait-card0-media" id="portraitCard0Media">
+            <img id="portraitCard0Img" src="images/amin-portrait.jpg" alt="Portrait" />
+          </div>
+          <div class="portrait-card0-cap">
+            <div>
+              <strong id="card0Name"></strong>
+              <span id="card0Sub"></span>
+            </div>
+            <span class="portrait-card0-cue" id="card0Cue"></span>
+          </div>
+        </article>
+      </div>
+
+      <div class="hero-creds" id="heroCreds"></div>
+    </section>
+  </div>
+
+  <div class="index-sentinel" id="indexSentinel" aria-hidden="true"></div>
+  <div class="section-index-wrap" id="sectionIndexWrap">
+    <nav class="section-index" id="sectionIndex" aria-label="Section navigation and search">
+      <a class="idx-brand-avatar" href="#top" aria-label="Return to hero" title="Return to top">
+        <img id="idxAvatarImg" src="images/amin-portrait.jpg" alt="Avatar" />
+      </a>
+      <div class="idx-links" id="idxLinks"></div>
+      <span class="idx-sep" aria-hidden="true"></span>
+      <button type="button" class="idx-search-btn" id="openSearchBtn" aria-label="Search website (⌘K or /)" title="Search website (⌘K or /)"></button>
+
+      <div class="idx-search-bar" id="idxSearchBar" role="search">
+        <span class="idx-search-lead" id="idxSearchLead" aria-hidden="true"></span>
+        <input type="search" id="inlineSearchInput" placeholder="Search projects, courses, papers…" autocomplete="off" aria-label="Search website" />
+        <span class="idx-match-pill" id="idxMatchPill" aria-live="polite"></span>
+        <button type="button" class="idx-share-btn" id="inlineSearchShare" aria-label="Copy shareable search link" title="Copy shareable search link"></button>
+        <kbd class="idx-esc-hint" aria-hidden="true">Esc</kbd>
+        <button type="button" class="idx-search-close" id="inlineSearchClose" aria-label="Cancel search" title="Cancel search (Esc)"></button>
+      </div>
+
+      <span class="idx-progress" aria-hidden="true"><span class="idx-progress-fill" id="idxProgressFill"></span></span>
+    </nav>
+    <div class="idx-suggestions" id="idxSuggestions" aria-label="Suggested searches">
+      <div class="idx-suggestions-pill" id="idxSuggestionsPill"></div>
+    </div>
+  </div>
+
+  <main class="sections-wrap" id="sectionsMount"></main>
+
+  <footer class="site-footer">
+    <span id="footerCopyright"></span>
+    <div class="footer-tools">
+      <button type="button" class="footer-chip" id="footerSkyBtn" title="Cycle time-of-day sky mood"></button>
+      <button type="button" class="footer-chip" id="footerCutBtn" title="Preview another random dramatic cut"></button>
+    </div>
+  </footer>
+
+  <div class="backdrop" id="backdrop">
+    <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div class="draft-banner" id="draftBanner">
+    <span class="dot"></span>
+    <span>Live CMS Draft Preview</span>
+    <a href="admin/">Back to Studio</a>
+  </div>
+
+  <script src="shared/md-codec.js"></script>
+  <script src="shared/icons.js"></script>
+  <script src="shared/cv-cuts.js"></script>
+  <script src="shared/cv-art.js"></script>
+  <script src="shared/helpers.js"></script>
+  <script>
+    (async function () {
+      const I = window.PortfolioIcons;
+      const H = window.PortfolioHelpers;
+      const C = window.CVCuts;
+      const MD = window.MDCodec;
+
+      const params = new URLSearchParams(location.search);
+      const isDraftPreview = params.get("preview") === "draft";
+      let siteData = null;
+
+      if (isDraftPreview) {
+        try {
+          const rawDraft = localStorage.getItem("pastel_cms_draft_v1");
+          if (rawDraft) {
+            siteData = JSON.parse(rawDraft);
+            document.getElementById("draftBanner").classList.add("visible");
+          }
+        } catch (_) {}
+      }
+
+      if (!siteData) {
+        const res = await fetch(`data.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("Failed to load data.json");
+        siteData = await res.json();
+      }
+
+      const settings = siteData.settings || {};
+      const profile = siteData.profile || {};
+      const allCategories = (siteData.categories || []).filter((c) => c.enabled !== false);
+      const CLASSROOM_VOICES = Array.isArray(siteData.voices) ? siteData.voices : [];
+
+      window.PortfolioData = { profile, categories: allCategories };
+
+      // Apply CMS Global Appearance Settings (Card Width, Cut Pool, Title)
+      if (settings.siteTitle) document.title = settings.siteTitle;
+      const cardW = Math.max(200, Math.min(340, Number(settings.cardWidth) || 245));
+      document.documentElement.style.setProperty("--card-w", `${cardW}px`);
+      document.documentElement.style.setProperty("--art-h", `${Math.round(cardW * 0.71)}px`);
+      document.documentElement.style.setProperty("--cut-h", `${Math.round(cardW * 0.172)}px`);
+
+      if (Array.isArray(settings.enabledCuts) && settings.enabledCuts.length) {
+        C.setEnabledCuts(settings.enabledCuts);
+      }
+
+      const SKY_ORDER = ["morning", "afternoon", "twilight"];
+      const SKY_THEMES = {
+        morning: { label: "Morning Sunrise", icon: "sun", svg: `<defs><linearGradient id="pSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#cde6f7"/><stop offset="52%" stop-color="#fde3c8"/><stop offset="100%" stop-color="#f8d2c6"/></linearGradient></defs><rect width="1200" height="270" fill="url(#pSky)"/><circle cx="560" cy="112" r="70" fill="#fffaf0" opacity="0.95"/><circle cx="560" cy="112" r="108" fill="#fffaf0" opacity="0.32"/><ellipse cx="220" cy="64" rx="78" ry="16" fill="#fff" opacity="0.72"/><ellipse cx="890" cy="72" rx="70" ry="14" fill="#fff" opacity="0.65"/><path d="M0,154 C140,148 210,104 290,108 C370,112 420,164 520,142 C620,120 695,78 790,106 C885,134 1020,126 1200,114" fill="none" stroke="#fffdf9" stroke-width="2" opacity="0.6"/><path d="M0,178 C190,126 350,172 545,136 C735,100 935,148 1200,120 L1200,270 L0,270 Z" fill="#dfa594" opacity="0.48"/><path d="M0,198 C235,154 465,204 750,160 C945,128 1085,156 1200,168 L1200,270 L0,270 Z" fill="#829fc0" opacity="0.58"/><path d="M0,220 C280,192 640,224 1200,196 L1200,270 L0,270 Z" fill="#4f6582" opacity="0.68"/>` },
+        afternoon: { label: "Afternoon Horizon", icon: "sun", svg: `<defs><linearGradient id="pSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d5e6f7"/><stop offset="48%" stop-color="#fde0d4"/><stop offset="100%" stop-color="#e3d8f1"/></linearGradient></defs><rect width="1200" height="270" fill="url(#pSky)"/><circle cx="620" cy="108" r="68" fill="#fff9ec" opacity="0.94"/><circle cx="620" cy="108" r="102" fill="#fff9ec" opacity="0.28"/><ellipse cx="236" cy="64" rx="74" ry="17" fill="#fff" opacity="0.68"/><ellipse cx="930" cy="74" rx="76" ry="16" fill="#fff" opacity="0.6"/><path d="M0,152 C140,148 210,104 290,108 C370,112 420,164 520,142 C620,120 695,78 790,106 C885,134 1020,126 1200,114" fill="none" stroke="#fffdf9" stroke-width="2" opacity="0.55"/><path d="M0,176 C190,124 350,170 545,134 C735,98 935,148 1200,118 L1200,270 L0,270 Z" fill="#c79eb2" opacity="0.52"/><path d="M0,196 C235,152 465,204 750,158 C945,126 1085,154 1200,166 L1200,270 L0,270 Z" fill="#7c92b3" opacity="0.66"/><path d="M0,218 C280,190 640,224 1200,194 L1200,270 L0,270 Z" fill="#465572" opacity="0.76"/>` },
+        twilight: { label: "Calm Twilight", icon: "moon", svg: `<defs><linearGradient id="pSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3c4c73"/><stop offset="52%" stop-color="#7c739e"/><stop offset="100%" stop-color="#d8b5c6"/></linearGradient></defs><rect width="1200" height="270" fill="url(#pSky)"/><circle cx="170" cy="48" r="1.8" fill="#fff" opacity="0.75"/><circle cx="310" cy="36" r="1.4" fill="#fff" opacity="0.55"/><circle cx="480" cy="54" r="1.6" fill="#fff" opacity="0.65"/><circle cx="770" cy="42" r="1.5" fill="#fff" opacity="0.7"/><circle cx="640" cy="86" r="46" fill="#fdf2d4" opacity="0.16"/><circle cx="640" cy="86" r="28" fill="#fdf2d4" opacity="0.92"/><circle cx="652" cy="79" r="24" fill="#77719b"/><path d="M0,152 C140,148 210,104 290,108 C370,112 420,164 520,142 C620,120 695,78 790,106 C885,134 1020,126 1200,114" fill="none" stroke="#f7e6ef" stroke-width="1.6" opacity="0.38"/><path d="M0,176 C190,124 350,170 545,134 C735,98 935,148 1200,118 L1200,270 L0,270 Z" fill="#6b678f" opacity="0.62"/><path d="M0,196 C235,152 465,204 750,158 C945,126 1085,154 1200,166 L1200,270 L0,270 Z" fill="#474d73" opacity="0.78"/><path d="M0,218 C280,190 640,224 1200,194 L1200,270 L0,270 Z" fill="#2c3354" opacity="0.88"/>` }
+      };
+
+      let currentSky = (function () {
+        if (settings.skyMood && SKY_THEMES[settings.skyMood]) return settings.skyMood;
+        const hr = new Date().getHours();
+        if (hr >= 5 && hr < 12) return "morning";
+        if (hr >= 12 && hr < 18) return "afternoon";
+        return "twilight";
+      })();
+
+      function applySkyMood(mood) {
+        currentSky = mood;
+        const theme = SKY_THEMES[mood] || SKY_THEMES.afternoon;
+        document.body.setAttribute("data-sky", mood);
+        document.getElementById("skySvg").innerHTML = theme.svg;
+        document.getElementById("footerSkyBtn").innerHTML = `${I.svg(theme.icon, 12)} Sky: <strong style="color:var(--ink);">${theme.label}</strong>`;
+      }
+      function syncFooterCut() {
+        document.getElementById("footerCutBtn").innerHTML = `${I.svg("refresh", 12)} Visit cut: <strong style="color:var(--ink);">${H.escapeHTML(C.getCurrent().name)}</strong>`;
+      }
+
+      // Mount Hero Profile
+      const portraitSrc = profile.portrait || "images/amin-portrait.jpg";
+      document.getElementById("portraitCard0Img").src = portraitSrc;
+      document.getElementById("portraitCard0Img").alt = profile.name || "Portrait";
+      document.getElementById("idxAvatarImg").src = portraitSrc;
+      document.getElementById("idxAvatarImg").alt = profile.name || "Avatar";
+      document.getElementById("card0Name").textContent = profile.name || "";
+      document.getElementById("card0Sub").textContent = profile.institutionShort || profile.location || "";
+      document.getElementById("card0Cue").innerHTML = I.svg("arrowRight", 13);
+      document.getElementById("portraitCard0").setAttribute("aria-label", `About ${profile.name || "Author"}`);
+
+      document.getElementById("panoramaSky").insertAdjacentHTML("beforeend", C.renderCutSVG(0, "terrace", "#ffffff", "rgba(255,255,255,0.46)"));
+      document.getElementById("portraitCard0Media").insertAdjacentHTML("beforeend", C.renderCutSVG(0, "terrace", "var(--bg)", "rgba(255,255,255,0.52)"));
+
+      const kickerParts = [profile.name, profile.credentials].filter(Boolean).join(", ");
+      document.getElementById("panoKicker").innerHTML = `${I.svg("sparkles", 13)} ${H.escapeHTML(kickerParts)}${profile.role ? ` · ${H.escapeHTML(profile.role)}` : ""}`;
+      document.getElementById("heroHeadline").innerHTML = profile.headline || "";
+      document.getElementById("heroIntro").textContent = profile.introCreative || "";
+      document.getElementById("heroCreds").innerHTML = (profile.stats || []).map((s) => `<div class="cred-item"><strong>${H.escapeHTML(s.value)}</strong><span>${H.escapeHTML(s.label)}</span></div>`).join("");
+      document.getElementById("heroLinks").innerHTML = (profile.links || []).map((l) => `<a class="p-link" href="${H.escapeHTML(l.url)}" target="_blank" rel="noreferrer">${I.svg(l.type || "external", 13)} ${H.escapeHTML(l.label)}</a>`).join("");
+      document.getElementById("footerCopyright").textContent = profile.footerText || `© ${new Date().getFullYear()} ${profile.name || ""}`;
+
+      // Sticky Below-Hero Section Index + Inline Morphing Live Search + Reading-Progress Hairline
+      const sectionIndexWrap = document.getElementById("sectionIndexWrap");
+      const sectionIndex = document.getElementById("sectionIndex");
+      const idxLinksEl = document.getElementById("idxLinks");
+      const idxProgressFill = document.getElementById("idxProgressFill");
+      const openSearchBtn = document.getElementById("openSearchBtn");
+      const inlineSearchInput = document.getElementById("inlineSearchInput");
+      const inlineSearchClose = document.getElementById("inlineSearchClose");
+      const inlineSearchShare = document.getElementById("inlineSearchShare");
+      const idxMatchPill = document.getElementById("idxMatchPill");
+      const idxSuggestions = document.getElementById("idxSuggestions");
+      const idxSuggestionsPill = document.getElementById("idxSuggestionsPill");
+      const sentinel = document.getElementById("indexSentinel");
+
+      const SEARCH_SUGGESTIONS = Array.isArray(settings.searchSuggestions) && settings.searchSuggestions.length
+        ? settings.searchSuggestions
+        : ["EEG", "Data Science", "Macalester", "Creativity", "Java", "Private"];
+
+      idxLinksEl.innerHTML = allCategories
+        .map((c, idx) => `<a class="idx-link" href="#${c.id}" data-idx="${idx}"><span class="idx-ico">${I.svg(c.icon, 13)}</span>${H.escapeHTML(c.title)}</a>`)
+        .join("");
+      openSearchBtn.innerHTML = I.svg("search", 14);
+      document.getElementById("idxSearchLead").innerHTML = I.svg("search", 15);
+      inlineSearchClose.innerHTML = I.svg("close", 15);
+      const shareBtnDefaultHTML = `${I.svg("external", 12)}<span class="share-lbl">Share</span>`;
+      inlineSearchShare.innerHTML = shareBtnDefaultHTML;
+
+      idxSuggestionsPill.innerHTML =
+        `<span class="idx-sug-lbl">Try:</span>` +
+        SEARCH_SUGGESTIONS.map((s) => `<button type="button" class="idx-sug-chip" data-sug="${H.escapeHTML(s)}">${H.escapeHTML(s)}</button>`).join("");
+
+      const backdrop = document.getElementById("backdrop");
+      const modal = document.getElementById("modal");
+
+      let isSearching = false;
+      let searchQuery = "";
+      let shareCopyTimer = null;
+      let isBarStuck = false;
+      let activeIdx = -1;
+
+      function syncSearchHash() {
+        if (backdrop.classList.contains("open")) return;
+        const trimmed = searchQuery.trim();
+        if (isSearching && trimmed) {
+          history.replaceState(null, "", `#search=${encodeURIComponent(trimmed)}`);
+        } else if (location.hash.startsWith("#search=")) {
+          history.replaceState(null, "", location.pathname + location.search);
+        }
+      }
+
+      function syncSuggestionsVisibility() {
+        idxSuggestions.classList.toggle("visible", isSearching && !searchQuery.trim() && SEARCH_SUGGESTIONS.length > 0);
+      }
+
+      function applySearchQuery(val, shouldScroll = true) {
+        const prevEmpty = !searchQuery.trim();
+        searchQuery = val;
+        if (inlineSearchInput.value !== val) inlineSearchInput.value = val;
+        const nowNonEmpty = searchQuery.trim().length > 0;
+        syncSuggestionsVisibility();
+        renderSections();
+        syncSearchHash();
+        if (shouldScroll && prevEmpty && nowNonEmpty) {
+          const stickThreshold = window.innerWidth <= 680 ? 8 : 12;
+          if (sentinel.getBoundingClientRect().top > 60 || window.scrollY > sentinel.offsetTop + 120) {
+            window.scrollTo({ top: Math.max(0, sentinel.offsetTop - stickThreshold), behavior: "smooth" });
+          }
+        }
+      }
+
+      function openInlineSearch(initialQuery = "", shouldFocus = true) {
+        if (!isSearching) {
+          isSearching = true;
+          sectionIndex.classList.add("is-searching");
+        }
+        if (initialQuery) applySearchQuery(initialQuery, true);
+        else syncSuggestionsVisibility();
+        if (shouldFocus) setTimeout(() => { inlineSearchInput.focus(); inlineSearchInput.select(); }, 20);
+      }
+
+      function exitSearch() {
+        const hadQuery = searchQuery.trim().length > 0;
+        isSearching = false;
+        searchQuery = "";
+        inlineSearchInput.value = "";
+        sectionIndex.classList.remove("is-searching");
+        idxSuggestions.classList.remove("visible");
+        idxMatchPill.classList.remove("visible", "zero");
+        idxMatchPill.textContent = "";
+        inlineSearchShare.classList.remove("visible", "copied");
+        inlineSearchShare.innerHTML = shareBtnDefaultHTML;
+        inlineSearchInput.blur();
+        syncSearchHash();
+        if (hadQuery) renderSections();
+        syncStickySpy();
+      }
+
+      openSearchBtn.addEventListener("click", (e) => { e.stopPropagation(); openInlineSearch(); });
+      inlineSearchClose.addEventListener("click", (e) => { e.stopPropagation(); exitSearch(); });
+      inlineSearchShare.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const trimmed = searchQuery.trim();
+        if (!trimmed) return;
+        const shareUrl = `${location.origin}${location.pathname}#search=${encodeURIComponent(trimmed)}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(shareUrl).catch(() => {});
+        inlineSearchShare.classList.add("copied");
+        inlineSearchShare.innerHTML = `${I.svg("sparkles", 12)}<span class="share-lbl">Copied!</span>`;
+        clearTimeout(shareCopyTimer);
+        shareCopyTimer = setTimeout(() => {
+          inlineSearchShare.classList.remove("copied");
+          inlineSearchShare.innerHTML = shareBtnDefaultHTML;
+        }, 1800);
+      });
+      idxSuggestionsPill.querySelectorAll("[data-sug]").forEach((chip) => {
+        chip.addEventListener("click", (e) => {
+          e.stopPropagation();
+          applySearchQuery(chip.getAttribute("data-sug"), true);
+          inlineSearchInput.focus();
+        });
+      });
+      inlineSearchInput.addEventListener("input", (e) => applySearchQuery(e.target.value, true));
+
+      function syncStickySpy() {
+        const curY = window.scrollY;
+        const stickThreshold = window.innerWidth <= 680 ? 8 : 12;
+        const stuck = sentinel.getBoundingClientRect().top <= stickThreshold;
+        if (stuck !== isBarStuck) {
+          isBarStuck = stuck;
+          sectionIndexWrap.classList.toggle("is-stuck", stuck);
+        }
+        const startY = Math.max(0, sentinel.offsetTop - stickThreshold);
+        const endY = Math.max(startY + 1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.max(0, Math.min(100, ((curY - startY) / (endY - startY)) * 100));
+        idxProgressFill.style.width = `${pct.toFixed(1)}%`;
+
+        let nextIdx = -1;
+        if (stuck) {
+          const probeY = curY + 180;
+          nextIdx = 0;
+          allCategories.forEach((c, i) => {
+            const el = document.getElementById(c.id);
+            if (el && el.offsetTop <= probeY) nextIdx = i;
+          });
+        }
+        if (nextIdx !== activeIdx) {
+          activeIdx = nextIdx;
+          idxLinksEl.querySelectorAll(".idx-link").forEach((a) => {
+            a.classList.toggle("active", parseInt(a.getAttribute("data-idx"), 10) === activeIdx);
+          });
+          if (activeIdx >= 0 && idxLinksEl.scrollWidth > idxLinksEl.clientWidth + 4) {
+            const activeEl = idxLinksEl.querySelector(`[data-idx="${activeIdx}"]`);
+            if (activeEl) {
+              const targetLeft = activeEl.offsetLeft - (idxLinksEl.clientWidth - activeEl.offsetWidth) / 2;
+              idxLinksEl.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+            }
+          }
+        }
+      }
+      window.addEventListener("scroll", syncStickySpy, { passive: true });
+      window.addEventListener("resize", syncStickySpy, { passive: true });
+
+      const filters = {};
+      allCategories.forEach((c) => { filters[c.id] = "All"; });
+
+      function countForOption(cat, opt) {
+        return opt === "All" ? cat.items.length : cat.items.filter((i) => i.status === opt).length;
+      }
+
+      function renderFilterControl(cat, activeF) {
+        const opts = Array.isArray(cat.filterOptions) && cat.filterOptions.length > 1 ? cat.filterOptions : null;
+        if (!opts) return "";
+        const isFiltered = activeF !== "All";
+        return `
+          <div class="filter-dd-wrap" data-dd-wrap="${cat.id}">
+            ${isFiltered ? `<button type="button" class="fdd-clear" data-filter-cat="${cat.id}" data-filter-val="All">Reset</button>` : ""}
+            <button type="button" class="fdd-trigger ${isFiltered ? "is-filtered" : ""}" data-dd-trigger="${cat.id}" aria-expanded="false">
+              ${I.svg("sliders", 13)}
+              <span>${isFiltered ? H.escapeHTML(activeF) : "Filter: All"}</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="fdd-menu" data-dd-menu="${cat.id}" role="menu">
+              ${opts.map((f) => {
+                const tone = f === "All" ? "all" : H.statusTone(f, false);
+                return `<button type="button" class="fdd-opt ${activeF === f ? "active" : ""}" data-filter-cat="${cat.id}" data-filter-val="${H.escapeHTML(f)}" role="menuitem">
+                  <span class="fdd-opt-left"><span class="sdot" data-tone="${tone}"></span>${H.escapeHTML(f)}</span>
+                  <span class="fdd-opt-cnt">${countForOption(cat, f)}</span>
+                </button>`;
+              }).join("")}
+            </div>
+          </div>`;
+      }
+
+      const mount = document.getElementById("sectionsMount");
+
+      function highlightHTML(text, terms) {
+        const str = String(text || "");
+        if (!terms || !terms.length) return H.escapeHTML(str);
+        const uniq = [...new Set(terms.filter(Boolean))].sort((a, b) => b.length - a.length);
+        if (!uniq.length) return H.escapeHTML(str);
+        const esc = uniq.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+        const re = new RegExp(`(${esc.join("|")})`, "gi");
+        let out = "";
+        let last = 0;
+        let m;
+        while ((m = re.exec(str)) !== null) {
+          if (m.index > last) out += H.escapeHTML(str.slice(last, m.index));
+          out += `<mark class="search-hl">${H.escapeHTML(m[0])}</mark>`;
+          last = m.index + m[0].length;
+        }
+        if (last < str.length) out += H.escapeHTML(str.slice(last));
+        return out;
+      }
+
+      function getActiveSearchTerms() {
+        const q = searchQuery.trim().toLowerCase();
+        return q ? q.split(/\s+/).filter(Boolean) : [];
+      }
+
+      function buildExcerpt(text, focusTerms) {
+        const str = String(text || "").replace(/\*\*|`/g, "").trim();
+        if (!str) return "";
+        const lower = str.toLowerCase();
+        let hitIdx = -1;
+        for (const t of focusTerms) {
+          const i = lower.indexOf(t);
+          if (i >= 0 && (hitIdx === -1 || i < hitIdx)) hitIdx = i;
+        }
+        if (hitIdx < 0) return str;
+        let start = Math.max(0, hitIdx - 28);
+        if (start > 0) {
+          const sp = str.indexOf(" ", start);
+          if (sp > 0 && sp < hitIdx) start = sp + 1;
+        }
+        let end = Math.min(str.length, hitIdx + 98);
+        if (end < str.length) {
+          const sp = str.lastIndexOf(" ", end);
+          if (sp > hitIdx + 12) end = sp;
+        }
+        return `${start > 0 ? "…" : ""}${str.slice(start, end).trim()}${end < str.length ? "…" : ""}`;
+      }
+
+      function buildSmartSummaryHTML(cat, item, terms) {
+        if (!terms || !terms.length) return H.escapeHTML(item.summary || "");
+        const visibleHead = [
+          item.title || "",
+          item.categoryLabel || cat.title || "",
+          item.year || "",
+          item.status || "",
+          item.isPrivate ? "private proprietary" : "",
+          (item.summary || "").slice(0, 108)
+        ].join(" ").toLowerCase();
+
+        const missing = terms.filter((t) => !visibleHead.includes(t));
+        if (!missing.length) return highlightHTML(item.summary || "", terms);
+
+        if (item.highlights && item.highlights.length) {
+          const bestHl = item.highlights.find((h) => missing.some((t) => h.toLowerCase().includes(t)));
+          if (bestHl) return `<span class="match-src-lbl">In highlights:</span>${highlightHTML(buildExcerpt(bestHl, missing), terms)}`;
+        }
+        if (item.description && missing.some((t) => item.description.toLowerCase().includes(t))) {
+          return `<span class="match-src-lbl">In details:</span>${highlightHTML(buildExcerpt(item.description, missing), terms)}`;
+        }
+        if (item.tags && item.tags.length) {
+          const matchedTags = item.tags.filter((tg) => missing.some((t) => tg.toLowerCase().includes(t)));
+          if (matchedTags.length) return `<span class="match-src-lbl">Tags:</span>${matchedTags.map((tg) => highlightHTML(tg, terms)).join(" · ")}`;
+        }
+        if (item.summary && missing.some((t) => item.summary.toLowerCase().includes(t))) {
+          return highlightHTML(buildExcerpt(item.summary, missing), terms);
+        }
+        return highlightHTML(item.summary || "", terms);
+      }
+
+      function renderCardVisual(item) {
+        if (item.image && String(item.image).trim()) {
+          return `<img class="card-cover-img" src="${H.escapeHTML(item.image)}" alt="${H.escapeHTML(item.title)}" loading="lazy" />`;
+        }
+        return window.CVArt.render(item.artKey || "reflect-edtech");
+      }
+
+      function renderCardMarkup(cat, item, cardIndex, terms) {
+        const visual = renderCardVisual(item);
+        const cut = C.renderCutSVG(cardIndex, item.storyCut || "terrace", "var(--card-bg)", "rgba(255,255,255,0.48)");
+        const tone = H.statusTone(item.status, false);
+        const privHighlighted = !!(item.isPrivate && terms && terms.some((t) => "private proprietary".includes(t)));
+        const links = (item.links || [])
+          .map((l) =>
+            String(l.url || "").startsWith("#")
+              ? `<span class="p-ico" title="${H.escapeHTML(l.label)}">${I.svg(l.type || "external", 13)}</span>`
+              : `<a class="p-ico" href="${H.escapeHTML(l.url)}" target="_blank" rel="noreferrer" title="${H.escapeHTML(l.label)}" onclick="event.stopPropagation()">${I.svg(l.type || "external", 13)}</a>`
+          )
+          .join("");
+
+        return `
+          <article class="p-card" data-card data-item-id="${H.escapeHTML(item.id)}" tabindex="0" role="button" aria-label="Open ${H.escapeHTML(item.title)}">
+            <div class="p-media">
+              ${visual}
+              ${cut}
+              <div class="p-pills">
+                ${item.status ? `<span class="soft-pill" data-tone="${tone}"><span class="dot"></span>${highlightHTML(item.status, terms)}</span>` : "<span></span>"}
+                ${item.isPrivate ? `<span class="soft-pill priv ${privHighlighted ? "priv-hl" : ""}">${I.svg("private", 10)} Private</span>` : ""}
+              </div>
+            </div>
+            <div class="p-body">
+              <div class="p-meta">
+                <span>${highlightHTML(item.categoryLabel || cat.title, terms)}</span>
+                <span class="yr">${highlightHTML(item.year || "", terms)}</span>
+              </div>
+              <h3 class="p-title">${highlightHTML(item.title, terms)}</h3>
+              <p class="p-summary">${buildSmartSummaryHTML(cat, item, terms)}</p>
+              <div class="p-foot">
+                <div class="p-icons">${links}</div>
+                <span class="p-cue">Explore ${I.svg("arrowRight", 12)}</span>
+              </div>
+            </div>
+          </article>`;
+      }
+
+      function matchesTerms(haystack, terms) {
+        if (!terms.length) return true;
+        const lower = haystack.toLowerCase();
+        return terms.every((t) => lower.includes(t));
+      }
+
+      function renderTeachingVoicesDeck(voicesList, startIdx, terms) {
+        if (!voicesList.length) return "";
+        return `
+          <div class="teaching-subdeck" data-carousel-wrap>
+            <div class="subdeck-head">
+              <span class="subdeck-label">${I.svg("sparkles", 12)} Voices from the Classroom · Student Feedback</span>
+            </div>
+            <div class="carousel-shell">
+              <button type="button" class="edge-arrow compact prev" disabled data-carousel-prev aria-label="Scroll student quotes left">${I.svg("chevronLeft", 16)}</button>
+              <div class="quote-row-track" data-carousel-track>
+                ${voicesList.map(({ v, origIdx }, i) => `
+                  <article class="quote-mini-card" data-card data-voice-idx="${origIdx}" tabindex="0" role="button" aria-label="Read full student quote from ${H.escapeHTML(v.course)}">
+                    <div class="quote-mini-top">
+                      ${C.renderCutSVG(startIdx + i, v.storyCut || "petal", "var(--card-bg)", "rgba(255,255,255,0.52)")}
+                    </div>
+                    <div class="quote-mini-inner">
+                      <p class="quote-mini-text">“${highlightHTML(v.quote, terms)}”</p>
+                      <div class="quote-mini-meta">
+                        <strong>${highlightHTML(v.course, terms)}</strong>
+                        <span class="quote-read-cue">Full ${I.svg("arrowRight", 11)}</span>
+                      </div>
+                    </div>
+                  </article>`).join("")}
+              </div>
+              <button type="button" class="edge-arrow compact next" data-carousel-next aria-label="Scroll student quotes right">${I.svg("chevronRight", 16)}</button>
+            </div>
+          </div>`;
+      }
+
+      function renderSections() {
+        const terms = getActiveSearchTerms();
+        const voicesSectionId = settings.voicesSectionId || "courses";
+        const voicesEnabled = settings.showVoices !== false && CLASSROOM_VOICES.length > 0;
+        let cIdx = 0;
+        let totalMatches = 0;
+
+        const sectionsHTML = allCategories
+          .map((cat) => {
+            const activeF = filters[cat.id] || "All";
+            const statusItems = activeF !== "All" ? cat.items.filter((i) => i.status === activeF) : cat.items;
+            const items = terms.length
+              ? statusItems.filter((item) => {
+                  const hay = [
+                    cat.title, item.title, item.summary, item.description || "", item.categoryLabel || "",
+                    item.status || "", item.year || "", item.isPrivate ? "private proprietary" : "",
+                    (item.tags || []).join(" "), (item.highlights || []).join(" ")
+                  ].join(" ");
+                  return matchesTerms(hay, terms);
+                })
+              : statusItems;
+
+            const hasVoicesHere = voicesEnabled && cat.id === voicesSectionId;
+            const voicesList = hasVoicesHere
+              ? CLASSROOM_VOICES.map((v, origIdx) => ({ v, origIdx })).filter(({ v }) =>
+                  !terms.length || matchesTerms(`${v.quote} ${v.course} ${v.school} ${v.term} student feedback voices classroom`, terms)
+                )
+              : [];
+
+            totalMatches += items.length + (terms.length ? voicesList.length : 0);
+            if (terms.length && items.length === 0 && voicesList.length === 0) return "";
+
+            const filterHTML = renderFilterControl(cat, activeF);
+            const cardsHTML = items.map((item) => renderCardMarkup(cat, item, cIdx++, terms)).join("");
+            const voicesHTML = hasVoicesHere ? renderTeachingVoicesDeck(voicesList, cIdx, terms) : "";
+            if (hasVoicesHere) cIdx += voicesList.length;
+
+            const carouselBlock = items.length
+              ? `<div class="carousel-shell">
+                    <button type="button" class="edge-arrow prev" disabled data-carousel-prev aria-label="Scroll ${H.escapeHTML(cat.title)} left">${I.svg("chevronLeft", 18)}</button>
+                    <div class="carousel-track" data-carousel-track>${cardsHTML}</div>
+                    <button type="button" class="edge-arrow next" data-carousel-next aria-label="Scroll ${H.escapeHTML(cat.title)} right">${I.svg("chevronRight", 18)}</button>
+                  </div>`
+              : "";
+
+            return `
+              <section class="pano-section" id="${H.escapeHTML(cat.id)}">
+                <div data-carousel-wrap>
+                  <div class="sec-header">
+                    <div class="sec-title-block">
+                      <h2 class="sec-h2">
+                        <span class="ico-inline-chip">${I.svg(cat.icon, 16)}</span>
+                        <span>${H.escapeHTML(cat.title)}</span>
+                        <span class="sec-count">${items.length}</span>
+                      </h2>
+                      <p class="sec-sub">${H.escapeHTML(cat.subtitle)}</p>
+                    </div>
+                    ${filterHTML}
+                  </div>
+                  ${carouselBlock}
+                </div>
+                ${voicesHTML}
+              </section>`;
+          })
+          .join("");
+
+        if (terms.length) {
+          idxMatchPill.textContent = totalMatches === 1 ? "1 match" : `${totalMatches} matches`;
+          idxMatchPill.classList.add("visible");
+          idxMatchPill.classList.toggle("zero", totalMatches === 0);
+          inlineSearchShare.classList.toggle("visible", totalMatches > 0);
+        } else {
+          idxMatchPill.classList.remove("visible", "zero");
+          idxMatchPill.textContent = "";
+          inlineSearchShare.classList.remove("visible");
+        }
+
+        if (terms.length && !sectionsHTML.trim()) {
+          mount.innerHTML = `
+            <div class="search-empty-state">
+              <div class="search-empty-ico">${I.svg("search", 22)}</div>
+              <h3>No matching cards for “${H.escapeHTML(searchQuery.trim())}”</h3>
+              <p>Try searching by course code, research topic, tool, university, or year.</p>
+              <button type="button" class="search-empty-btn" id="clearEmptySearchBtn">Clear search</button>
+            </div>`;
+          mount.querySelector("#clearEmptySearchBtn").addEventListener("click", exitSearch);
+          syncStickySpy();
+          return;
+        }
+
+        mount.innerHTML = sectionsHTML;
+        H.bindCarouselControls(mount);
+        syncStickySpy();
+
+        mount.querySelectorAll("[data-filter-cat]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            filters[btn.getAttribute("data-filter-cat")] = btn.getAttribute("data-filter-val");
+            renderSections();
+          });
+        });
+        mount.querySelectorAll("[data-dd-trigger]").forEach((trig) => {
+          trig.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = trig.getAttribute("data-dd-trigger");
+            const menu = mount.querySelector(`[data-dd-menu="${id}"]`);
+            const willOpen = menu && !menu.classList.contains("open");
+            mount.querySelectorAll(".fdd-menu.open").forEach((m) => m.classList.remove("open"));
+            if (menu && willOpen) { menu.classList.add("open"); trig.setAttribute("aria-expanded", "true"); }
+          });
+        });
+        mount.querySelectorAll("[data-item-id]").forEach((c) => {
+          const open = () => {
+            const track = c.closest("[data-carousel-track]");
+            if (track && track.dataset.justDragged) return;
+            openItem(c.getAttribute("data-item-id"));
+          };
+          c.addEventListener("click", open);
+          c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+        });
+        mount.querySelectorAll("[data-voice-idx]").forEach((vc) => {
+          const open = () => {
+            const track = vc.closest("[data-carousel-track]");
+            if (track && track.dataset.justDragged) return;
+            openVoiceModal(parseInt(vc.getAttribute("data-voice-idx"), 10));
+          };
+          vc.addEventListener("click", open);
+          vc.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+        });
+      }
+
+      function closeModals() {
+        backdrop.classList.remove("open");
+        document.body.style.overflow = "";
+        if (location.hash.startsWith("#card=")) {
+          if (isSearching && searchQuery.trim()) {
+            history.replaceState(null, "", `#search=${encodeURIComponent(searchQuery.trim())}`);
+          } else {
+            history.replaceState(null, "", location.pathname + location.search);
+          }
+        }
+      }
+
+      function mountModalShell(scrollHTML) {
+        modal.innerHTML = `
+          <button type="button" class="m-close-pinned" id="mClosePinned" aria-label="Close modal">${I.svg("close", 16)}</button>
+          <div class="modal-scroll" id="modalScroll">${scrollHTML}</div>
+        `;
+        modal.querySelector("#mClosePinned").addEventListener("click", closeModals);
+        backdrop.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function openVoiceModal(idx) {
+        const v = CLASSROOM_VOICES[idx];
+        if (!v) return;
+        const terms = getActiveSearchTerms();
+        mountModalShell(`
+          <div class="m-art">${window.CVArt.render(v.artKey || "bonsai-tree")}${C.renderCutSVG(0, v.storyCut || "petal", "#ffffff", "rgba(255,255,255,0.48)")}</div>
+          <div class="m-body">
+            <div style="font-size:12px;font-weight:600;color:var(--slate);">Voices from the Classroom · Student Evaluation</div>
+            <blockquote class="m-quote-full">“${highlightHTML(v.quote, terms)}”</blockquote>
+            <div class="m-tags"><span class="m-tag"><strong>${highlightHTML(v.course, terms)}</strong></span><span class="m-tag">${highlightHTML(v.school, terms)}</span><span class="m-tag">${highlightHTML(v.term, terms)}</span></div>
+            <div class="m-links">${v.courseId && H.findItem(v.courseId) ? `<button type="button" class="m-btn" id="jumpCourseBtn">${I.svg("bookOpen", 14)} View Course Details ${I.svg("arrowRight", 13)}</button>` : ""}</div>
+          </div>`);
+        const jumpBtn = modal.querySelector("#jumpCourseBtn");
+        if (jumpBtn) jumpBtn.addEventListener("click", () => openItem(v.courseId));
+      }
+
+      function openAboutCard() {
+        const aboutHls = Array.isArray(profile.aboutHighlights) ? profile.aboutHighlights : [];
+        mountModalShell(`
+          <div class="m-art is-portrait"><img src="${H.escapeHTML(portraitSrc)}" alt="${H.escapeHTML(profile.name)}" />${C.renderCutSVG(0, "terrace", "#ffffff", "rgba(255,255,255,0.52)")}</div>
+          <div class="m-body">
+            <div style="font-size:12px;font-weight:600;color:var(--rose);">About · ${H.escapeHTML(profile.role || "")}</div>
+            <h2>${H.escapeHTML(profile.name)}${profile.credentials ? `, ${H.escapeHTML(profile.credentials)}` : ""}</h2>
+            <div class="m-tags">
+              ${profile.institutionShort ? `<span class="m-tag"><strong>${H.escapeHTML(profile.institutionShort)}</strong></span>` : ""}
+              ${profile.location ? `<span class="m-tag">${H.escapeHTML(profile.location)}</span>` : ""}
+              ${profile.languages ? `<span class="m-tag">${H.escapeHTML(profile.languages)}</span>` : ""}
+            </div>
+            ${MD.renderMarkdownBlocks(profile.introCreative || "")}
+            ${aboutHls.length ? `<ul class="m-highlights">${aboutHls.map((h) => `<li>${MD.renderInlineMarkdown(h)}</li>`).join("")}</ul>` : ""}
+            <div class="m-links">${(profile.links || []).map((l, idx) => `<a class="m-btn ${idx > 0 ? "soft" : ""}" href="${H.escapeHTML(l.url)}" target="_blank" rel="noreferrer">${I.svg(l.type || "external", 14)} ${H.escapeHTML(l.label)}</a>`).join("")}</div>
+          </div>`);
+      }
+
+      const card0El = document.getElementById("portraitCard0");
+      card0El.addEventListener("click", openAboutCard);
+      card0El.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openAboutCard(); } });
+
+      function openItem(id) {
+        const found = H.findItem(id);
+        if (!found) return;
+        const { category, item } = found;
+        const terms = getActiveSearchTerms();
+        const hlFn = terms.length ? (s) => highlightHTML(s, terms) : null;
+        history.replaceState(null, "", `#card=${encodeURIComponent(item.id)}`);
+        mountModalShell(`
+          <div class="m-art">${renderCardVisual(item)}${C.renderCutSVG(0, item.storyCut || "terrace", "#ffffff", "rgba(255,255,255,0.48)")}</div>
+          <div class="m-body">
+            <div style="font-size:12px;font-weight:600;color:var(--rose);">${highlightHTML(item.categoryLabel || category.title, terms)}${item.year ? ` · ${highlightHTML(item.year, terms)}` : ""}</div>
+            <h2>${highlightHTML(item.title, terms)}</h2>
+            <div class="m-tags">
+              ${item.status ? `<span class="m-tag"><strong>${highlightHTML(item.status, terms)}</strong></span>` : ""}
+              ${(item.tags || []).map((t) => `<span class="m-tag">${highlightHTML(t, terms)}</span>`).join("")}
+            </div>
+            ${item.isPrivate ? `<div class="m-priv">${I.svg("private", 15)} <span><strong>${highlightHTML("Private / Proprietary Work", terms)}</strong> — Featured as an overview. Reach out below for a walkthrough.</span></div>` : ""}
+            ${MD.renderMarkdownBlocks(item.description || item.summary || "", hlFn)}
+            ${item.highlights && item.highlights.length ? `<ul class="m-highlights">${item.highlights.map((h) => `<li>${MD.renderInlineMarkdown(h, hlFn)}</li>`).join("")}</ul>` : ""}
+            <div class="m-links">
+              ${(item.links || []).filter((l) => l.url !== "#request-demo").map((l, idx) => `<a class="m-btn ${idx > 0 ? "soft" : ""}" href="${H.escapeHTML(l.url)}" target="_blank" rel="noreferrer">${I.svg(l.type || "external", 14)} ${H.escapeHTML(l.label)}</a>`).join("")}
+              <button type="button" class="m-btn soft" id="copyCardLinkBtn">${I.svg("external", 13)} Copy direct link</button>
+            </div>
+          </div>`);
+        modal.querySelector("#copyCardLinkBtn").addEventListener("click", (e) => {
+          const btn = e.currentTarget;
+          const shareUrl = `${location.origin}${location.pathname}#card=${encodeURIComponent(item.id)}`;
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(shareUrl).catch(() => {});
+          btn.innerHTML = `${I.svg("sparkles", 13)} Link copied!`;
+          setTimeout(() => { btn.innerHTML = `${I.svg("external", 13)} Copy direct link`; }, 2000);
+        });
+      }
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModals(); });
+
+      document.addEventListener("click", (e) => {
+        mount.querySelectorAll(".fdd-menu.open").forEach((m) => m.classList.remove("open"));
+        if (isSearching && !searchQuery.trim() && !e.target.closest("#sectionIndexWrap")) exitSearch();
+      });
+
+      document.getElementById("footerSkyBtn").addEventListener("click", () => applySkyMood(SKY_ORDER[(SKY_ORDER.indexOf(currentSky) + 1) % SKY_ORDER.length]));
+      document.getElementById("footerCutBtn").addEventListener("click", () => { C.randomize(); syncFooterCut(); });
+
+      document.addEventListener("keydown", (e) => {
+        const tag = (document.activeElement && document.activeElement.tagName) || "";
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          openInlineSearch();
+        } else if (e.key === "/" && !isSearching && tag !== "INPUT" && tag !== "TEXTAREA") {
+          e.preventDefault();
+          openInlineSearch();
+        } else if (e.key === "Escape") {
+          if (backdrop.classList.contains("open")) closeModals();
+          else if (isSearching) exitSearch();
+        }
+      });
+
+      applySkyMood(currentSky);
+      syncFooterCut();
+      renderSections();
+
+      if (location.hash.startsWith("#card=")) {
+        const targetId = decodeURIComponent(location.hash.slice(6));
+        if (H.findItem(targetId)) setTimeout(() => openItem(targetId), 120);
+      } else if (location.hash.startsWith("#search=")) {
+        const initialQ = decodeURIComponent(location.hash.slice(8)).trim();
+        if (initialQ) setTimeout(() => openInlineSearch(initialQ, false), 120);
+      }
+    })();
+  </script>
+</body>
+</html>

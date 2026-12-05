@@ -1,0 +1,72 @@
+[
+  {
+    "id": "voice-1",
+    "quote": "The instructor did an excellent job explaining confusing concepts and helping the class find new ways to think about things. The instructor in general was the absolute best part of the class. It was an absolute joy to work with him!",
+    "course": "COMP 128 · Data Structures",
+    "courseId": "course-comp128",
+    "school": "Macalester College",
+    "term": "Fall 2022",
+    "artKey": "bonsai-tree",
+    "storyCut": "petal"
+  },
+  {
+    "id": "voice-2",
+    "quote": "Amin's classroom was a perfect example of a place where students are genuinely encouraged to collaborate with each other.",
+    "course": "COMP/STAT 112 · Intro to Data Science",
+    "courseId": "course-comp112",
+    "school": "Macalester College",
+    "term": "Fall 2024",
+    "artKey": "data-constellation",
+    "storyCut": "gaussian"
+  },
+  {
+    "id": "voice-3",
+    "quote": "I loved how Amin made me feel valued as a student by referring to me by name and discussing my life out of class.",
+    "course": "COMP 127 · OOP & Abstraction",
+    "courseId": "course-comp127",
+    "school": "Macalester College",
+    "term": "Spring 2023",
+    "artKey": "oop-prisms",
+    "storyCut": "origami"
+  },
+  {
+    "id": "voice-4",
+    "quote": "Always felt safe and welcomed in the class.",
+    "course": "COMP 123 · Core Concepts in CS",
+    "courseId": "course-comp123",
+    "school": "Macalester College",
+    "term": "Spring 2024",
+    "artKey": "algo-stones",
+    "storyCut": "pages"
+  },
+  {
+    "id": "voice-5",
+    "quote": "The course was extremely well organized both in what we were doing daily in class as well as in the moodle, the website, and the content.",
+    "course": "COMP/STAT 112 · Intro to Data Science",
+    "courseId": "course-comp112",
+    "school": "Macalester College",
+    "term": "Spring 2025",
+    "artKey": "data-ridges",
+    "storyCut": "gaussian"
+  },
+  {
+    "id": "voice-6",
+    "quote": "One of the best teachers — if you visit him during office hours and tell him you did not understand anything, he welcomes you and explains everything from the beginning without any problem; this is a unique characteristic that I did not find in any other instructor.",
+    "course": "ICS 101 / 103 · Computer Programming",
+    "courseId": "course-kfupm",
+    "school": "KFUPM",
+    "term": "2011",
+    "artKey": "code-terraces",
+    "storyCut": "ribbon"
+  },
+  {
+    "id": "voice-7",
+    "quote": "Very helpful in office hours — would stay extra when he could, and during in-class exercises gave helpful, specific guidance to clarify difficult concepts.",
+    "course": "CS 302 · Intro to Programming",
+    "courseId": "course-uw-madison",
+    "school": "UW-Madison",
+    "term": "Summer 2016",
+    "artKey": "campus-uw",
+    "storyCut": "terrace"
+  }
+]

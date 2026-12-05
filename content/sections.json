@@ -1,0 +1,86 @@
+[
+  {
+    "id": "projects",
+    "title": "Projects",
+    "subtitle": "Research software, public & private web apps, prototypes, and ideas in motion.",
+    "icon": "folderCode",
+    "folder": "projects",
+    "enabled": true,
+    "filterOptions": [
+      "All",
+      "Working",
+      "Complete",
+      "Proof-of-Concept",
+      "Draft",
+      "Idea"
+    ]
+  },
+  {
+    "id": "courses",
+    "title": "Courses Taught",
+    "subtitle": "Data science, computer science foundations, and systems simulation across one college and four universities.",
+    "icon": "bookOpen",
+    "folder": "courses",
+    "enabled": true,
+    "filterOptions": []
+  },
+  {
+    "id": "appointments",
+    "title": "Jobs & Appointments",
+    "subtitle": "Academic faculty & research appointments alongside hands-on industry software engineering.",
+    "icon": "briefcase",
+    "folder": "appointments",
+    "enabled": true,
+    "filterOptions": [
+      "All",
+      "Academic",
+      "Industry"
+    ]
+  },
+  {
+    "id": "topics",
+    "title": "Topics Written",
+    "subtitle": "Peer-reviewed journal papers, book chapters, dissertations, and academic publications.",
+    "icon": "feather",
+    "folder": "topics",
+    "enabled": true,
+    "filterOptions": [
+      "All",
+      "Journal",
+      "Book & Chapter",
+      "Dissertation"
+    ]
+  },
+  {
+    "id": "presentations",
+    "title": "Presentations",
+    "subtitle": "Invited talks, panels, and international conference presentations.",
+    "icon": "presentation",
+    "folder": "presentations",
+    "enabled": true,
+    "filterOptions": []
+  },
+  {
+    "id": "volunteer",
+    "title": "Volunteer Work",
+    "subtitle": "Local community hands-on service, K-12 STEM outreach, and international professional leadership.",
+    "icon": "heart",
+    "folder": "volunteer",
+    "enabled": true,
+    "filterOptions": [
+      "All",
+      "Local",
+      "Professional",
+      "Community"
+    ]
+  },
+  {
+    "id": "certificates",
+    "title": "Certificates",
+    "subtitle": "Graduate credentials, Six Sigma quality engineering, deep learning, and teaching mastery.",
+    "icon": "award",
+    "folder": "certificates",
+    "enabled": true,
+    "filterOptions": []
+  }
+]
